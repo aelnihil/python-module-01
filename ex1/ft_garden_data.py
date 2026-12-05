@@ -10,9 +10,9 @@ class Plant:
 
 if __name__ == "__main__":
     print("=== Garden Plant Registry ===")
-    plant1 = Plants("Rose", 25, 30)
-    plant2 = Plants("SunFlower", 80, 45)
-    plant3 = Plants("Catus", 15, 120)
+    plant1 = Plant("Rose", 25, 30)
+    plant2 = Plant("SunFlower", 80, 45)
+    plant3 = Plant("Catus", 15, 120)
     plant1.show()
     plant2.show()
     plant3.show()
