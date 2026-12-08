@@ -2,9 +2,33 @@ class Plant:
     def __init__(self, name: str, height: float, age: int,
                  growth_rate: float = 1.0) -> None:
         self._name: str = name
-        self._height: float = height
-        self._age: int = age
+        self._height: float = 0.0
+        self._age: int = 0
         self._growth_rate: float = growth_rate
+        self.set_height(height)
+        self.set_age(age)
+
+    def get_height(self) -> float:
+        return self._height
+
+    def get_age(self) -> int:
+        return self._age
+
+    def set_height(self, height: float) -> bool:
+        """Set the height if valid, otherwise print an error."""
+        if height < 0:
+            print(f"{self._name}: Error, height can't be negative")
+            return False
+        self._height = height
+        return True
+
+    def set_age(self, age: int) -> bool:
+        """Set the age if valid, otherwise print an error."""
+        if age < 0:
+            print(f"{self._name}: Error, age can't be negative")
+            return False
+        self._age = age
+        return True
 
     def grow(self) -> None:
         self._height += self._growth_rate
@@ -17,6 +41,8 @@ class Plant:
 
 
 class Flower(Plant):
+    """A plant with a color that can bloom."""
+
     def __init__(self, name: str, height: float, age: int,
                  color: str) -> None:
         super().__init__(name, height, age)
@@ -36,6 +62,8 @@ class Flower(Plant):
 
 
 class Tree(Plant):
+    """A plant with a trunk that can produce shade."""
+
     def __init__(self, name: str, height: float, age: int,
                  trunk_diameter: float) -> None:
         super().__init__(name, height, age)
@@ -52,6 +80,8 @@ class Tree(Plant):
 
 
 class Vegetable(Plant):
+    """A plant with a harvest season and a nutritional value."""
+
     def __init__(self, name: str, height: float, age: int,
                  harvest_season: str, growth_rate: float = 2.1) -> None:
         super().__init__(name, height, age, growth_rate)

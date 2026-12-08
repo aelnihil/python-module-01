@@ -1,8 +1,10 @@
 class Plant:
-    def __init__(self, name: str, height: float, age: int) -> None:
+    def __init__(self, name: str, height: float, age: int,
+                 growth_rate: float = 0.8) -> None:
         self._name: str = name
         self._height: float = 0.0
         self._age: int = 0
+        self._growth_rate: float = growth_rate
         self.set_height(height)
         self.set_age(age)
 
@@ -13,6 +15,7 @@ class Plant:
         return self._age
 
     def set_height(self, height: float) -> bool:
+        """Set the height if valid, otherwise print an error."""
         if height < 0:
             print(f"{self._name}: Error, height can't be negative")
             return False
@@ -20,11 +23,18 @@ class Plant:
         return True
 
     def set_age(self, age: int) -> bool:
+        """Set the age if valid, otherwise print an error."""
         if age < 0:
             print(f"{self._name}: Error, age can't be negative")
             return False
         self._age = age
         return True
+
+    def grow(self) -> None:
+        self._height += self._growth_rate
+
+    def age(self, days: int = 1) -> None:
+        self._age += days
 
     def show(self) -> None:
         print(f"{self._name}: {self._height:.1f}cm, {self._age} days old")

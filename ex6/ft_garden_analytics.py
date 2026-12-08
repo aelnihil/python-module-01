@@ -1,5 +1,7 @@
 class Plant:
     class _Stats:
+        """Counts the calls made on a plant."""
+
         def __init__(self) -> None:
             self._grow_calls: int = 0
             self._age_calls: int = 0
@@ -21,10 +23,12 @@ class Plant:
     def __init__(self, name: str, height: float, age: int,
                  growth_rate: float = 1.0) -> None:
         self._name: str = name
-        self._height: float = height
-        self._age: int = age
+        self._height: float = 0.0
+        self._age: int = 0
         self._growth_rate: float = growth_rate
         self._stats: Plant._Stats = Plant._Stats()
+        self.set_height(height)
+        self.set_age(age)
 
     @staticmethod
     def is_older_than_a_year(age: int) -> bool:
@@ -33,6 +37,28 @@ class Plant:
     @classmethod
     def create_anonymous(cls) -> "Plant":
         return cls("Unknown plant", 0.0, 0)
+
+    def get_height(self) -> float:
+        return self._height
+
+    def get_age(self) -> int:
+        return self._age
+
+    def set_height(self, height: float) -> bool:
+        """Set the height if valid, otherwise print an error."""
+        if height < 0:
+            print(f"{self._name}: Error, height can't be negative")
+            return False
+        self._height = height
+        return True
+
+    def set_age(self, age: int) -> bool:
+        """Set the age if valid, otherwise print an error."""
+        if age < 0:
+            print(f"{self._name}: Error, age can't be negative")
+            return False
+        self._age = age
+        return True
 
     def get_name(self) -> str:
         return self._name
@@ -54,6 +80,8 @@ class Plant:
 
 
 class Flower(Plant):
+    """A plant with a color that can bloom."""
+
     def __init__(self, name: str, height: float, age: int, color: str,
                  growth_rate: float = 1.0) -> None:
         super().__init__(name, height, age, growth_rate)
@@ -73,6 +101,8 @@ class Flower(Plant):
 
 
 class Tree(Plant):
+    """A plant with a trunk that can produce shade."""
+
     class _TreeStats(Plant._Stats):
         def __init__(self) -> None:
             super().__init__()
@@ -104,6 +134,8 @@ class Tree(Plant):
 
 
 class Vegetable(Plant):
+    """A plant with a harvest season and nutritional value."""
+
     def __init__(self, name: str, height: float, age: int,
                  harvest_season: str, growth_rate: float = 2.1) -> None:
         super().__init__(name, height, age, growth_rate)
@@ -125,6 +157,8 @@ class Vegetable(Plant):
 
 
 class Seed(Flower):
+    """A flower that holds seeds once it has bloomed."""
+
     def __init__(self, name: str, height: float, age: int, color: str,
                  growth_rate: float = 1.0) -> None:
         super().__init__(name, height, age, color, growth_rate)
